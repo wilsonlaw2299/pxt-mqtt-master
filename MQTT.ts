@@ -589,7 +589,7 @@ namespace MQTT {
             MQTT_TOPIC = topicStr
 
             if (mqttSubscribeHandlers[MQTT_TOPIC]) {
-                mqttSubscribeHandlersMQTT_MESSGE
+                mqttSubscribeHandlers[MQTT_TOPIC](MQTT_MESSGE)
             }
 
             EMMQTT_ANSWER_CMD = "SubOk"
