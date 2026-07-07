@@ -77,7 +77,7 @@ namespace MQTT {
                 led.plot(4, 0)
                 EMMQTT_MQTT_ICON += 1
             }
-                break
+            break
 
             case 2: {
                 led.plot(2, 0)
@@ -86,7 +86,7 @@ namespace MQTT {
                 led.plot(4, 2)
                 EMMQTT_MQTT_ICON += 1
             }
-                break
+            break
 
             case 3: {
                 led.plot(0, 0)
@@ -98,7 +98,7 @@ namespace MQTT {
                 led.plot(4, 4)
                 EMMQTT_MQTT_ICON = 1
             }
-                break
+            break
         }
     }
 
@@ -326,15 +326,17 @@ namespace MQTT {
         EMMQTT_ANSWER_CMD = EMMQTT_STR_TYPE_IS_NONE
         EMMQTT_ANSWER_CONTENT = EMMQTT_STR_TYPE_IS_NONE
 
-        if (MQTT_CLIENT_ID == undefined) MQTT_CLIENT_ID = ""
-        if (MQTT_CLIENT_NAME == undefined) MQTT_CLIENT_NAME = ""
-        if (MQTT_CLIENT_PASSWORD == undefined) MQTT_CLIENT_PASSWORD = ""
+        if (MQTT_CLIENT_ID == undefined) {
+            MQTT_CLIENT_ID = ""
+        }
 
-        serial.writeString(
-            "AT+MQTTCLEAN=0\r\n"
-        )
+        if (MQTT_CLIENT_NAME == undefined) {
+            MQTT_CLIENT_NAME = ""
+        }
 
-        basic.pause(500)
+        if (MQTT_CLIENT_PASSWORD == undefined) {
+            MQTT_CLIENT_PASSWORD = ""
+        }
 
         serial.writeString(
             "AT+MQTTUSERCFG=0,1,\"" +
@@ -369,9 +371,17 @@ namespace MQTT {
         EMMQTT_ANSWER_CMD = EMMQTT_STR_TYPE_IS_NONE
         EMMQTT_ANSWER_CONTENT = EMMQTT_STR_TYPE_IS_NONE
 
-        if (MQTT_CLIENT_ID == undefined) MQTT_CLIENT_ID = ""
-        if (MQTT_CLIENT_NAME == undefined) MQTT_CLIENT_NAME = ""
-        if (MQTT_CLIENT_PASSWORD == undefined) MQTT_CLIENT_PASSWORD = ""
+        if (MQTT_CLIENT_ID == undefined) {
+            MQTT_CLIENT_ID = ""
+        }
+
+        if (MQTT_CLIENT_NAME == undefined) {
+            MQTT_CLIENT_NAME = ""
+        }
+
+        if (MQTT_CLIENT_PASSWORD == undefined) {
+            MQTT_CLIENT_PASSWORD = ""
+        }
 
         serial.writeString(
             "AT+MQTTUSERCFG=0,1,\"" +
